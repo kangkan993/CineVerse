@@ -1,0 +1,494 @@
+/* The profile and signed-in home keep their existing, centered page frame. */
+#root:has(.auth-page) {
+    width: 100%;
+    border: 0;
+}
+
+#root:has(.auth-page) > .navbar {
+    display: none;
+}
+
+.auth-page {
+    --gold: #ffbf36;
+    --panel: #101115;
+    --muted: #a6a8b2;
+    display: grid;
+    grid-template-columns: minmax(0, 55fr) minmax(470px, 45fr);
+    flex: 1;
+    min-height: 100vh;
+    min-height: 100svh;
+    background: var(--panel);
+    color: #fafafa;
+    color-scheme: dark;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    letter-spacing: normal;
+    text-align: left;
+}
+
+.auth-page svg {
+    width: 20px;
+    height: 20px;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.auth-page button,
+.auth-page a {
+    transition: background-color 160ms, color 160ms, border-color 160ms;
+}
+
+.auth-page :is(button, a):focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 4px;
+}
+
+/* Film spotlight */
+.spotlight {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: clamp(32px, 5.5vh, 68px) clamp(36px, 4.5vw, 92px);
+    background: #090b0e;
+}
+
+.spotlight-image,
+.spotlight::after {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+.spotlight-image {
+    object-fit: cover;
+    object-position: 62% 28%;
+    opacity: 0;
+    transition: opacity 450ms ease;
+}
+
+.spotlight-image.is-current {
+    opacity: 1;
+}
+
+.spotlight::after {
+    content: "";
+    background:
+        linear-gradient(0deg, rgba(5, 7, 10, .96), rgba(5, 7, 10, .62) 23%, transparent 54%),
+        radial-gradient(ellipse at top left, rgba(0, 0, 0, .58), transparent 48%);
+}
+
+.cineverse-brand {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 10px;
+    margin-bottom: auto;
+    font-size: 28px;
+    font-weight: 750;
+    letter-spacing: -.035em;
+    line-height: 1.2;
+}
+
+.cineverse-brand span span {
+    color: var(--gold);
+}
+
+.spotlight-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+}
+
+.spotlight-label::before {
+    content: "";
+    width: 32px;
+    height: 2px;
+    background: currentColor;
+}
+
+.spotlight h2 {
+    margin: 12px 0 14px;
+    font: 700 clamp(42px, 5.2vw, 88px)/1.05 system-ui, sans-serif;
+    letter-spacing: -.035em;
+    color: white;
+    text-wrap: balance;
+}
+
+.spotlight-details,
+.spotlight-details span {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.spotlight-details {
+    color: #e5e5e8;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.spotlight-details span + span::before {
+    content: "";
+    width: 4px;
+    height: 4px;
+    border-radius: 100%;
+    background: #c0bebb;
+}
+
+.spotlight-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: clamp(30px, 6vh, 76px);
+}
+
+.spotlight-indicators,
+.spotlight-arrows {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.spotlight-indicators {
+    gap: 7px;
+}
+
+.spotlight-indicators button {
+    display: flex;
+    align-items: center;
+    width: 36px;
+    height: 40px;
+    border: 0;
+    background: none;
+}
+
+.spotlight-indicators button::before {
+    content: "";
+    width: 100%;
+    height: 4px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, .35);
+}
+
+.spotlight-indicators button:hover::before {
+    background: #fff;
+}
+
+.spotlight-indicators button[aria-current="true"]::before {
+    background: var(--gold);
+}
+
+.spotlight-arrows button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, .38);
+    background: rgba(15, 16, 19, .4);
+    color: #fff;
+}
+
+.spotlight-arrows button:hover {
+    border-color: white;
+    background: rgba(255, 255, 255, .14);
+}
+
+/* Authentication forms */
+.auth-panel {
+    display: grid;
+    place-items: center;
+    padding: 52px clamp(40px, 5vw, 100px);
+}
+
+.auth-content {
+    width: min(100%, 410px);
+    min-width: 0;
+}
+
+.auth-heading {
+    margin-bottom: 36px;
+}
+
+.auth-heading h1 {
+    margin: 0 0 10px;
+    color: #fafafa;
+    font: 700 clamp(36px, 3.1vw, 48px)/1.15 system-ui, sans-serif;
+    letter-spacing: -.03em;
+}
+
+.auth-heading p,
+.login-divider {
+    color: var(--muted);
+}
+
+.auth-form {
+    display: grid;
+    gap: 22px;
+}
+
+.auth-field {
+    min-width: 0;
+}
+
+.auth-field label {
+    display: block;
+    margin-bottom: 8px;
+    color: #eaeaf0;
+    font-size: 14px;
+    font-weight: 550;
+}
+
+.auth-input {
+    position: relative;
+    display: flex;
+    align-items: center;
+    color: #91949f;
+}
+
+.auth-input > svg {
+    position: absolute;
+    left: 16px;
+    pointer-events: none;
+}
+
+.auth-input input {
+    min-width: 0;
+    width: 100%;
+    height: 54px;
+    padding: 0 15px 0 48px;
+    border-radius: 10px;
+    border: 1px solid #37383f;
+    background: #1b1c22;
+    color: #fff;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 150ms, box-shadow 150ms;
+}
+
+.auth-input input[autocomplete$="-password"] {
+    padding-right: 50px;
+}
+
+.auth-input input::placeholder {
+    color: #92949f;
+}
+
+.auth-input input:hover {
+    border-color: #555761;
+}
+
+.auth-input input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(255, 191, 54, .12);
+}
+
+.auth-input:focus-within > svg {
+    color: var(--gold);
+}
+
+.auth-reveal {
+    position: absolute;
+    right: 5px;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 8px;
+    background: none;
+    color: inherit;
+}
+
+.auth-reveal:hover {
+    color: white;
+}
+
+.auth-error {
+    color: #ffaaa6;
+    font-size: 14px;
+}
+
+.auth-submit,
+.login-create {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 54px;
+    padding: 12px 18px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-weight: 650;
+}
+
+.auth-submit {
+    margin-top: 6px;
+    background: var(--gold);
+    color: #17130c;
+}
+
+.auth-submit svg {
+    stroke-width: 2;
+}
+
+.auth-submit:hover {
+    background: #ffcd5c;
+}
+
+.auth-submit:disabled {
+    opacity: .7;
+    cursor: progress;
+}
+
+.login-divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 30px 0 22px;
+    font-size: 14px;
+}
+
+.login-divider::before,
+.login-divider::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: #33343b;
+}
+
+.login-create {
+    color: #f1f1f3;
+    border-color: #41434c;
+    font-weight: 550;
+}
+
+.login-create:hover {
+    background: #1d1e24;
+    border-color: #666972;
+}
+
+@media (max-width: 850px) {
+    .auth-page {
+        grid-template-columns: 1fr;
+        grid-template-rows: clamp(200px, 33svh, 340px) 1fr;
+    }
+
+    .spotlight {
+        padding: 24px max(24px, 6vw);
+    }
+
+    .spotlight-image {
+        object-position: 65% 30%;
+    }
+
+    .spotlight::after {
+        background:
+            linear-gradient(0deg, var(--panel), transparent 60%),
+            linear-gradient(90deg, rgba(5, 7, 10, .72), transparent 77%);
+    }
+
+    .cineverse-brand {
+        font-size: 23px;
+        gap: 7px;
+    }
+
+    .cineverse-brand img {
+        width: 30px;
+        height: 30px;
+    }
+
+    .spotlight-label,
+    .spotlight-indicators {
+        display: none;
+    }
+
+    .spotlight h2 {
+        font-size: clamp(26px, 6.2vw, 36px);
+        margin: 0 0 4px;
+    }
+
+    .spotlight-details,
+    .spotlight-details span {
+        font-size: 12px;
+        gap: 8px;
+    }
+
+    .spotlight-controls {
+        position: absolute;
+        bottom: 24px;
+        right: max(24px, 6vw);
+        margin: 0;
+    }
+
+    .spotlight-arrows {
+        gap: 8px;
+    }
+
+    .spotlight-arrows button {
+        width: 38px;
+        height: 38px;
+    }
+
+    .auth-panel {
+        align-items: start;
+        padding: 24px max(24px, 6vw) 40px;
+    }
+
+    .auth-heading {
+        margin-bottom: 24px;
+    }
+
+    .auth-heading h1 {
+        font-size: 32px;
+        margin-bottom: 6px;
+    }
+
+    .auth-heading p {
+        font-size: 15px;
+    }
+
+    .auth-form {
+        gap: 17px;
+    }
+
+    .auth-input input {
+        font-size: 16px;
+    }
+
+    .login-divider {
+        margin: 24px 0 18px;
+    }
+}
+
+@media (max-width: 370px) {
+    .spotlight-details span:last-child {
+        display: none;
+    }
+
+    .spotlight h2 {
+        font-size: 24px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .auth-page *,
+    .auth-page *::before {
+        transition: none;
+    }
+}
