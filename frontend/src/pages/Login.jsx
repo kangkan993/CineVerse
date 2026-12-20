@@ -34,7 +34,7 @@ function Login() {
                 password: formData.password,
             });
             login({ emailId: data.emailId });
-            navigate("/profile");
+            navigate("/", { replace: true });
         } catch (error) {
             setErrorMessage(error.response?.status === 401
                 ? "Incorrect username, email or password."

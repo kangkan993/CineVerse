@@ -1,148 +1,109 @@
-import { Link } from "react-router-dom";
-import { useAuth } from "../context/AuthContext";
-import Login from "./Login";
-import "../styles/Home.css";
+import Hero from '../components/Hero';
+import GenreFilter from '../components/GenreFilter';
+import MovieSection from '../components/MovieSection';
 
-function Home() {
+const recommendedMovies = [
+  {
+    id: 1,
+    title: 'Inception',
+    year: 2010,
+    rating: 8.8,
+    poster: 'https://image.tmdb.org/t/p/w500/oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg'
+  },
+  {
+    id: 2,
+    title: 'Interstellar',
+    year: 2014,
+    rating: 8.7,
+    poster: 'https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg'
+  },
+  {
+    id: 3,
+    title: 'The Dark Knight',
+    year: 2008,
+    rating: 9.0,
+    poster: 'https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg'
+  },
+  {
+    id: 4,
+    title: 'Fight Club',
+    year: 1999,
+    rating: 8.8,
+    poster: 'https://image.tmdb.org/t/p/w500/bptfVGEQuv6vDTIMVCHjJ9Dz8PX.jpg'
+  },
+  {
+    id: 5,
+    title: 'The Matrix',
+    year: 1999,
+    rating: 8.7,
+    poster: 'https://image.tmdb.org/t/p/w500/p96dm7sCMn4VYAStA6siNz30G1r.jpg'
+  },
+  {
+    id: 6,
+    title: 'Dune',
+    year: 2021,
+    rating: 8.0,
+    poster: 'https://image.tmdb.org/t/p/w500/d5NXSklXo0qyIYkgV94XAgMIckC.jpg'
+  }
+];
 
-    const { user } = useAuth();
+const sciFiMovies = [
+  {
+    id: 7,
+    title: 'Arrival',
+    year: 2016,
+    rating: 7.9,
+    poster: 'https://image.tmdb.org/t/p/w500/x2FJsf1ElAgr63Y3PNPtJrcmpoe.jpg'
+  },
+  {
+    id: 8,
+    title: 'The Martian',
+    year: 2015,
+    rating: 8.0,
+    poster: 'https://image.tmdb.org/t/p/w500/3ndAx3weG1v5kN8V7N1rT6J4hQ.jpg'
+  },
+  {
+    id: 9,
+    title: 'Gravity',
+    year: 2013,
+    rating: 7.7,
+    poster: 'https://image.tmdb.org/t/p/w500/kZ2nZw8D681aphje8NJi8E1tM6J.jpg'
+  },
+  {
+    id: 10,
+    title: 'Ready Player One',
+    year: 2018,
+    rating: 7.6,
+    poster: 'https://image.tmdb.org/t/p/w500/pU1ULUq8D3iRxl1fdX2lZIzdHuI.jpg'
+  },
+  {
+    id: 11,
+    title: 'Tenet',
+    year: 2020,
+    rating: 7.4,
+    poster: 'https://image.tmdb.org/t/p/w500/k68nPLbIST6NP96JmTxmZijEvCA.jpg'
+  }
+];
 
-    if (!user) {
-        return <Login />;
-    }
+export default function Home() {
+  return (
+    <>
 
-    return (
-        <main className="home">
+      <main className="container-fluid px-lg-5 px-3">
+        <Hero />
 
-            <section className="home-hero">
+        <GenreFilter />
 
-                <div className="home-content">
+        <MovieSection
+          title="Recommended for You"
+          movies={recommendedMovies}
+        />
 
-                    <span className="home-badge">
-                        🔐 Secure Authentication
-                    </span>
-
-                    <h1>
-                        Welcome to your
-                        <span> Authentication App</span>
-                    </h1>
-
-                    <p>
-                        A simple and secure authentication system built
-                        with React, Express.js, MongoDB and JWT.
-                    </p>
-
-                    <div className="home-actions">
-
-                        <Link
-                            to="/profile"
-                            className="home-primary-btn"
-                        >
-                            View Profile
-                        </Link>
-
-                    </div>
-
-                </div>
-
-                <div className="home-visual">
-
-                    <div className="home-card">
-
-                        <div className="home-card-header">
-                            <span></span>
-                            <span></span>
-                            <span></span>
-                        </div>
-
-                        <div className="home-card-content">
-
-                            <div className="home-lock">
-                                🔒
-                            </div>
-
-                            <h3>
-                                Authentication
-                            </h3>
-
-                            <p>
-                                Your account is protected with
-                                secure authentication.
-                            </p>
-
-                            <div className="home-status">
-                                <span></span>
-                                System Ready
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </section>
-
-
-            <section className="home-features">
-
-                <div className="feature">
-
-                    <div className="feature-icon">
-                        🔐
-                    </div>
-
-                    <h3>
-                        Secure Login
-                    </h3>
-
-                    <p>
-                        Authenticate users securely with
-                        JWT-based authentication.
-                    </p>
-
-                </div>
-
-
-                <div className="feature">
-
-                    <div className="feature-icon">
-                        👤
-                    </div>
-
-                    <h3>
-                        User Accounts
-                    </h3>
-
-                    <p>
-                        Create accounts and manage authenticated
-                        user profiles.
-                    </p>
-
-                </div>
-
-
-                <div className="feature">
-
-                    <div className="feature-icon">
-                        🛡️
-                    </div>
-
-                    <h3>
-                        Protected Routes
-                    </h3>
-
-                    <p>
-                        Restrict access to pages that require
-                        authentication.
-                    </p>
-
-                </div>
-
-            </section>
-
-        </main>
-    );
+        <MovieSection
+          title="Because You Like Sci-Fi"
+          movies={sciFiMovies}
+        />
+      </main>
+    </>
+  );
 }
-
-export default Home;

@@ -1,56 +1,35 @@
-import {
-  BrowserRouter,
-  Routes,
-  Route
-} from "react-router-dom";
-
+import { lazy, Suspense } from "react";
+import { BrowserRouter, Routes, Route, Outlet } from "react-router-dom";
+import Loading from "./components/Loading";
 import Navbar from "./components/Navbar";
-
+import ProtectedRoute from "./components/ProtectedRoute";
 import Home from "./pages/Home";
+import Explore from "./pages/explore";
+import Recommendation from "./pages/Recommendation";
+import Favourites from "./pages/Favourites";
 import Login from "./pages/Login";
 import Signup from "./pages/Signup";
 import Profile from "./pages/Profile";
 
-import ProtectedRoute from "./components/ProtectedRoute"
+const MovieLayout = lazy(() => import("./components/MovieLayout"));
 
 function App() {
-
   return (
-
     <BrowserRouter>
-
-      <Navbar />
-
       <Routes>
-
-        <Route
-          path="/"
-          element={<Home />}
-        />
-
-        <Route
-          path="/login"
-          element={<Login />}
-        />
-
-        <Route
-          path="/signup"
-          element={<Signup />}
-        />
-
-        <Route
-          path="/profile"
-          element={
-            <ProtectedRoute>
-              <Profile />
-            </ProtectedRoute>
-          }
-        />
-
+        <Route path="/login" element={<Login />} />
+        <Route path="/signup" element={<Signup />} />
+        <Route element={<ProtectedRoute><Outlet /></ProtectedRoute>}>
+          <Route element={<Suspense fallback={<Loading />}><MovieLayout /></Suspense>}>
+            <Route index element={<Home />} />
+            <Route path="/recommendations" element={<Recommendation />} />
+            <Route path="/favorites" element={<Favourites />} />
+            <Route path="/explore" element={<Explore />} />
+          </Route>
+          <Route path="/profile" element={<><Navbar /><Profile /></>} />
+        </Route>
       </Routes>
-
     </BrowserRouter>
-
   );
 }
 
