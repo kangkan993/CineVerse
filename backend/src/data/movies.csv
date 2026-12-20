@@ -1,0 +1,13 @@
+id,title,year,language,genres,keywords,description
+cv001,Interstellar,2014,en,Sci-Fi|Drama,space exploration|family|time dilation,"As crops fail on Earth, a father leaves his children to search for a habitable planet. Time passes differently on the worlds he visits."
+cv002,Inception,2010,en,Sci-Fi|Thriller,dreams|heist|grief,A thief who enters dreams must plant an idea inside a sleeping heir's mind while memories of his wife threaten the mission.
+cv003,The Dark Knight,2008,en,Action|Crime,vigilante|moral dilemmas,A masked protector and a prosecutor face a criminal who forces Gotham's citizens to choose between survival and their principles.
+cv004,Avatar,2009,en,Sci-Fi|Adventure,alien planet|ecology,A former marine explores an alien forest through a new body and joins its inhabitants in opposing a mining operation.
+cv005,Joker,2019,en,Drama|Crime,isolation|psychological drama,A struggling clown dreams of becoming a comedian as humiliation and isolation push him toward violence in Gotham.
+cv006,Avengers: Endgame,2019,en,Action|Sci-Fi,time travel|superheroes|sacrifice,Surviving heroes travel into their past to recover the stones that could bring back billions of vanished lives.
+cv007,The Matrix,1999,en,Sci-Fi|Action,simulation|artificial intelligence,A programmer learns that machines simulate his everyday reality and joins a rebellion to free humanity.
+cv008,Titanic,1997,en,Romance|Drama,shipwreck|class divide|tragic romance,A young aristocrat falls in love with a penniless artist aboard a luxury liner that strikes an iceberg.
+cv009,John Wick,2014,en,Action|Thriller,revenge|assassins,A grieving retired assassin returns to the criminal underworld after a gang destroys his last connection to his wife.
+cv010,The Conjuring,2013,en,Horror|Mystery,haunted house|paranormal,A family moves into a farmhouse where escalating supernatural attacks lead them to seek help from paranormal investigators.
+cv011,Forrest Gump,1994,en,Drama|Romance,friendship|perseverance,A man from Alabama recounts his extraordinary encounters with American history and his lifelong love for a childhood friend.
+cv012,Dune: Part Two,2024,en,Sci-Fi|Adventure,desert planet|prophecy|revenge,A displaced heir joins desert fighters against the rulers who destroyed his family while fearing the consequences of becoming a religious leader.
