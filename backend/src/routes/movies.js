@@ -38,7 +38,7 @@ function createRouter(auth = userMiddleware, allow = allowSearch, search = seman
         }
         try {
             const movie = await Movie.findOne({ movieId: id })
-                .select("movieId title year description genres language -_id")
+                .select("movieId title year description genres language cast director runtime releaseDate -_id")
                 .lean();
             if (!movie) return res.status(404).json({ message: "Movie not found." });
             res.json({ movie });

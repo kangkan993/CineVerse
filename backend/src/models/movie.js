@@ -11,6 +11,14 @@ const movieSchema = new Schema({
     keywords: [requiredText],
     themes: [requiredText],
     description: requiredText,
+    cast: { type: [requiredText], default: undefined },
+    director: { type: String, trim: true },
+    runtime: { type: Number, min: 1, validate: Number.isInteger },
+    releaseDate: {
+        type: String,
+        validate: value => /^\d{4}-\d{2}-\d{2}$/.test(value) &&
+            Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value
+    },
     embedding: {
         type: [Number], default: undefined, select: false,
         validate: values => values.length > 0 && values.every(Number.isFinite) && values.some(v => v !== 0)

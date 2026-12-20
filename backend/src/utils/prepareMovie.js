@@ -19,6 +19,12 @@ function prepareMovie(row) {
         year: row.year,
         language: row.language
     };
+    // Display metadata stays outside the text used for embeddings.
+    if (row.cast) movie.cast = tags(row.cast.split("|"));
+    if (row.director) movie.director = clean(row.director);
+    if (row.runtime) movie.runtime = Number(row.runtime);
+    if (row.releaseDate) movie.releaseDate = row.releaseDate;
+
     movie.embeddingText = [
         "Title: " + movie.title,
         "Plot: " + movie.description,

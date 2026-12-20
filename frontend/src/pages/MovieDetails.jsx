@@ -16,6 +16,25 @@ import { useFavorites } from "../context/useFavorites";
 import API from "../api/axios";
 import { findMovie, movieKey } from "../data/movies";
 
+const releaseFormatter = new Intl.DateTimeFormat("en-US", {
+  dateStyle: "long", timeZone: "UTC",
+});
+
+function mergeDetails(card, details) {
+  if (!details?.description) return card;
+  const minutes = details.runtime;
+  return {
+    ...card,
+    description: details.description,
+    cast: details.cast?.length ? details.cast : card.cast,
+    director: details.director || card.director,
+    runtime: minutes ? `${Math.floor(minutes / 60)}h ${minutes % 60}m` : card.runtime,
+    releaseDate: details.releaseDate ? releaseFormatter.format(new Date(details.releaseDate)) : card.releaseDate,
+    language: details.language === "en" ? "English" : details.language || card.language,
+    status: card.status || (details.releaseDate && Date.parse(details.releaseDate) <= Date.now() ? "Released" : ""),
+  };
+}
+
 function MovieDetails() {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -23,7 +42,7 @@ function MovieDetails() {
   const movieId = card?.movieId;
   const [details, setDetails] = useState(null);
   const current = movieId && details?.movieId === movieId ? details : null;
-  const movie = current?.description ? { ...card, description: current.description } : card;
+  const movie = mergeDetails(card, current);
 
   useEffect(() => {
     if (!movieId) return;
