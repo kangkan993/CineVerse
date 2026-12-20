@@ -84,6 +84,7 @@ export const sciFiMovies = [
 export const exploreMovies = [
   {
     id: 1,
+    movieId: "cv001",
     title: "Interstellar",
     year: 2014,
     rating: 8.7,
@@ -92,6 +93,7 @@ export const exploreMovies = [
   },
   {
     id: 2,
+    movieId: "cv002",
     title: "Inception",
     year: 2010,
     rating: 8.8,
@@ -100,6 +102,7 @@ export const exploreMovies = [
   },
   {
     id: 3,
+    movieId: "cv003",
     title: "The Dark Knight",
     year: 2008,
     rating: 9.0,
@@ -108,6 +111,7 @@ export const exploreMovies = [
   },
   {
     id: 4,
+    movieId: "cv004",
     title: "Avatar",
     year: 2009,
     rating: 7.9,
@@ -116,6 +120,7 @@ export const exploreMovies = [
   },
   {
     id: 5,
+    movieId: "cv005",
     title: "Joker",
     otherGenres: ["Thriller"],
     year: 2019,
@@ -125,6 +130,7 @@ export const exploreMovies = [
   },
   {
     id: 6,
+    movieId: "cv006",
     title: "Avengers: Endgame",
     year: 2019,
     rating: 8.4,
@@ -133,6 +139,7 @@ export const exploreMovies = [
   },
   {
     id: 7,
+    movieId: "cv007",
     title: "The Matrix",
     year: 1999,
     rating: 8.7,
@@ -141,6 +148,7 @@ export const exploreMovies = [
   },
   {
     id: 8,
+    movieId: "cv008",
     title: "Titanic",
     year: 1997,
     rating: 7.9,
@@ -149,6 +157,7 @@ export const exploreMovies = [
   },
   {
     id: 9,
+    movieId: "cv009",
     title: "John Wick",
     year: 2014,
     rating: 7.4,
@@ -157,6 +166,7 @@ export const exploreMovies = [
   },
   {
     id: 10,
+    movieId: "cv010",
     title: "The Conjuring",
     year: 2013,
     rating: 7.5,
@@ -165,6 +175,7 @@ export const exploreMovies = [
   },
   {
     id: 11,
+    movieId: "cv011",
     title: "Forrest Gump",
     otherGenres: ["Comedy"],
     year: 1994,
@@ -174,6 +185,7 @@ export const exploreMovies = [
   },
   {
     id: 12,
+    movieId: "cv012",
     title: "Dune: Part Two",
     year: 2024,
     rating: 8.5,
@@ -369,6 +381,6 @@ for (const movie of [...recommendedMovies, ...sciFiMovies, ...recommendationMovi
 }
 
 export function findMovie(id) {
-  const numbered = exploreMovies.find(movie => movie.id === Number(id));
+  const numbered = exploreMovies.find(movie => movie.movieId === id || movie.id === Number(id));
   return catalog.get(numbered ? movieKey(numbered) : id);
 }

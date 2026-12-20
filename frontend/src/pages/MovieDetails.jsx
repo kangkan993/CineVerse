@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import {
   Star,
@@ -13,12 +13,36 @@ import {
 } from "lucide-react";
 import { useLocalValue } from "../context/useLocalValue";
 import { useFavorites } from "../context/useFavorites";
+import API from "../api/axios";
 import { findMovie, movieKey } from "../data/movies";
 
 function MovieDetails() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const movie = findMovie(id);
+  const card = findMovie(id);
+  const movieId = card?.movieId;
+  const [details, setDetails] = useState(null);
+  const current = movieId && details?.movieId === movieId ? details : null;
+  const movie = current?.description ? { ...card, description: current.description } : card;
+
+  useEffect(() => {
+    if (!movieId) return;
+    const controller = new AbortController();
+    API.get("/movies/" + encodeURIComponent(movieId), {
+      signal: controller.signal,
+      timeout: 10000,
+    }).then(({ data }) => {
+      if (controller.signal.aborted) return;
+      if (data.movie?.movieId !== movieId || !data.movie.description?.trim()) {
+        throw new Error("Missing movie description");
+      }
+      setDetails(data.movie);
+    }).catch(() => {
+      if (!controller.signal.aborted) setDetails({ movieId, failed: true });
+    });
+    return () => controller.abort();
+  }, [movieId]);
+
   const { favourites, toggle } = useFavorites();
   const [watchlist, saveWatchlist] = useLocalValue("watchlist", []);
   const key = movie && movieKey(movie);
@@ -75,7 +99,13 @@ function MovieDetails() {
 
               <h1>{movie.title}</h1>
 
-              {movie.description && <p className="movie-details-tagline">{movie.description}</p>}
+              {(movie.description || movieId) && (
+                <p className="movie-details-tagline" aria-live="polite">
+                  {movie.description || (current?.failed
+                    ? "Description unavailable. Please try again later."
+                    : "Loading description…")}
+                </p>
+              )}
 
               <div className="movie-details-meta">
                 <span>{movie.year}</span>

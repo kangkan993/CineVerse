@@ -1,5 +1,6 @@
 const express = require("express");
 const userMiddleware = require("../middleware/userMiddleware");
+const Movie = require("../models/movie");
 const redis = require("../config/redis");
 const { parseSearch, semanticSearch } = require("../services/semanticSearch");
 
@@ -30,6 +31,23 @@ function createRouter(auth = userMiddleware, allow = allowSearch, search = seman
             res.status(503).json({ message: "Movie search is temporarily unavailable. Please try again later." });
         }
     });
+    router.get("/:id", auth, async (req, res) => {
+        const { id } = req.params;
+        if (!/^[a-zA-Z0-9_-]{1,64}$/.test(id)) {
+            return res.status(400).json({ message: "Invalid movie ID." });
+        }
+        try {
+            const movie = await Movie.findOne({ movieId: id })
+                .select("movieId title year description genres language -_id")
+                .lean();
+            if (!movie) return res.status(404).json({ message: "Movie not found." });
+            res.json({ movie });
+        } catch (error) {
+            console.error("Movie details unavailable", error.name);
+            res.status(503).json({ message: "Movie details are temporarily unavailable." });
+        }
+    });
+
     return router;
 }
 
