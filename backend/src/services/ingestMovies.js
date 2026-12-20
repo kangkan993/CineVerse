@@ -1,6 +1,7 @@
 const Movie = require("../models/movie");
 const { saveMovies } = require("./movieCatalog");
 
+// Reuse a stored vector only if its text and model settings still match and its values are usable.
 function current(row, movie, config) {
     return row?.embeddingTextHash === movie.textHash &&
         row.embeddingModel === config.model &&
@@ -37,6 +38,7 @@ async function ingestMovies(movies, config, service, { read = fetchRows, save = 
         if (!pending.length) continue;
         try {
             const results = await service.embedMovies(pending);
+            // Gemini returns vectors in request order. Match each result to the same position in pending.
             const records = pending.map((movie, index) => {
                 const { vector, model, dimensions, generatedAt } = results[index];
                 const record = { ...movie, embedding: vector, embeddingModel: model,

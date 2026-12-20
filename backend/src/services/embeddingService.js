@@ -58,6 +58,7 @@ function createEmbeddingService({ env = process.env, request = fetch, wait = sle
         return { model: resource, content: { parts: [{ text }] }, outputDimensionality: dimensions };
     }
 
+    // Both catalog and query vectors pass through this check before storage or search.
     function validate(embedding) {
         const vector = embedding?.values;
         if (!Array.isArray(vector) || vector.length !== dimensions ||
@@ -90,6 +91,7 @@ function createEmbeddingService({ env = process.env, request = fetch, wait = sle
     return {
         embedMovies,
         async embedMovie(movie) { return embed(movieInput(movie)); },
+        // The prefix tells Gemini this text is a search request. Movie records use movieInput instead.
         async embedQuery(query) { return embed("task: search result | query: " + requiredText(query)); }
     };
 }

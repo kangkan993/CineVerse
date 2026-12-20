@@ -42,6 +42,7 @@ function Explore() {
     if (history.size > 20) history.delete(history.keys().next().value);
   }, [history, key, search, sortBy, result]);
 
+  // Cancel the old request when the text changes so a late response cannot replace newer results.
   function editSearch(value) {
     activeRequest.current?.abort();
     activeRequest.current = null;
@@ -69,6 +70,8 @@ function Explore() {
   }
 
   const current = result?.genre === genre ? result : null;
+  // Typing filters titles locally. Submitting uses semantic matches, even without a title match.
+  // Copy the matches before sorting because sort() mutates the array saved for Back navigation.
   const filteredMovies = (current ? [...(current.matches ?? [])] : movies
     .filter(movie => movie.title.toLowerCase().includes(search.trim().toLowerCase()))
     .filter(movie => genre === "All Genres" || movie.genre === genre || movie.otherGenres?.includes(genre)))

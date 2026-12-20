@@ -6,6 +6,7 @@ const { parseSearch, semanticSearch } = require("../services/semanticSearch");
 
 async function allowSearch(userId) {
     const key = "search:minute:" + userId;
+    // NX sets the expiry only once. Later searches increase the count without restarting the minute.
     const [count] = await redis.multi().incr(key).expire(key, 60, "NX").exec();
     return count <= 10;
 }
@@ -20,6 +21,7 @@ function createRouter(auth = userMiddleware, allow = allowSearch, search = seman
             return res.status(400).json({ message: error.message });
         }
         try {
+            // Authentication supplies the user ID, so a caller cannot choose whose quota to use.
             if (!await allow(req.result._id)) {
                 res.set("Retry-After", "60");
                 return res.status(429).json({ message: "Search limit reached. Try again in a minute." });

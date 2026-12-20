@@ -1,3 +1,4 @@
+const { connectServices } = require("../config/connections")
 const jwt = require("jsonwebtoken")
 const User = require("../models/user")
 const redisClient = require("../config/redis")
@@ -17,6 +18,12 @@ const userMiddleware = async(req,res,next)=>{
         if(!_id)
             throw new Error("Invalid Token")
 
+        // Reject invalid tokens before opening database connections on a cold start.
+        try {
+            await connectServices()
+        } catch {
+            return res.status(503).json({ message: "Database connection unavailable" })
+        }
         const result = await User.findOne({_id})
 
         if(!result)
@@ -32,7 +39,7 @@ const userMiddleware = async(req,res,next)=>{
         next();
     }
     catch(err){
-        res.status(401).send("Error: "+ err)
+        res.status(401).send("Unauthorized")
     }
 
 }

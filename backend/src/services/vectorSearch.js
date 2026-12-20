@@ -11,9 +11,12 @@ function buildPipeline({ queryVector, filters = {}, limit = 6, numCandidates = l
         !Number.isInteger(numCandidates) || numCandidates < limit || numCandidates > 10000) {
         throw new RangeError("Invalid result or candidate count");
     }
+    // Filter inside Atlas so excluded movies cannot take a place in the top six.
     const filter = buildFilter(filters, excludeIds);
     return [
+        // numCandidates controls how many neighbors Atlas considers. limit controls how many it returns.
         { $vectorSearch: { index: index.name, path: field.path, queryVector, limit, numCandidates, filter } },
+        // Return the similarity score and display fields while keeping the raw vector on the server.
         { $project: { _id: 0, movieId: 1, title: 1, description: 1, genres: 1, language: 1,
             year: 1, poster: 1, rating: 1, sourceUrl: 1, keywords: 1, themes: 1, score: { $meta: "vectorSearchScore" } } }
     ];

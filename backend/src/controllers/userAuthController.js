@@ -53,7 +53,7 @@ const login = async (req, res) => {
             {expiresIn: 3600}
         )
 
-        res.cookie("token", token, {maxAge: 3600000})
+        res.cookie("token", token, {...req.app.locals.sessionCookie, maxAge: 3600000})
         res.json({emailId: user.emailId})
     } catch {
         res.status(500).send("Unable to sign in")
@@ -72,7 +72,7 @@ const logout = async(req, res)=>{
         await redisClient.set(`token: ${token}`, "Blocked")
         await redisClient.expireAt(`token: ${token}`, payload.exp)
 
-        res.cookie("token", null, {expires: new Date(Date.now())})
+        res.clearCookie("token", req.app.locals.sessionCookie)
         res.send("Logout Successfully")
     }
     catch(err){

@@ -18,11 +18,13 @@ function parseSearch(body) {
     }
     const { filters = {} } = body;
     buildFilter(filters);
+    // Keep explicit filters. The ??= assignments below fill only missing values from the query.
     const parsed = { ...filters };
     const language = query.toLowerCase().match(/\b(korean|english|hindi|japanese|french|spanish|assamese|bengali|tamil|telugu|kannada|malayalam)(?:-language)?\s+(?:movies?|films?|thrillers?|dramas?|comedies|romances?|horror|action|sci-fi)\b/);
     if (language) parsed.language ??= languages[language[1]];
     const year = query.match(/\b(?:released\s+)?(after|before|since|released in)\s+((?:19|20)\d{2})\b/i);
     if (year) {
+        // Atlas uses inclusive bounds, so “after 2020” starts at 2021 and “since 2020” starts at 2020.
         const mode = year[1].toLowerCase();
         const value = Number(year[2]);
         if (mode !== "before") parsed.minYear ??= value + Number(mode === "after");
@@ -37,6 +39,7 @@ async function semanticSearch({ query, filters }) {
     if (geminiConfig().dimensions !== index.definition.fields[0].numDimensions) {
         throw new Error("Embedding configuration does not match Atlas");
     }
+    // Reuse the client so concurrent searches share its request timer. Each query gets its own vector.
     client ??= createEmbeddingService();
     const { vector } = await client.embedQuery(query);
     return searchMovies({ queryVector: vector, filters, limit: 6 });

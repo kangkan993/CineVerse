@@ -7,27 +7,20 @@ const authRouter = require("./routes/userAuth")
 
 const app = express()
 
-// middleware
-const allowedOrigins = [
-    "http://localhost:5173",
-    "http://localhost:5174",
-];
-
-app.use(
-    cors({
-        origin: (origin, callback) => {
-
-            if (!origin || allowedOrigins.includes(origin)) {
-                callback(null, true);
-            } else {
-                callback(new Error("Not allowed by CORS"));
-            }
-
-        },
-
-        credentials: true,
-    })
-);
+const { origins, cookie } = require("./config/web")(process.env)
+app.locals.sessionCookie = cookie
+app.use((req, res, next) => {
+    const origin = req.get("Origin")
+    if (origin && !origins.includes(origin)) {
+        return res.status(403).json({ message: "Origin not allowed" })
+    }
+    next()
+})
+app.use(cors({ origin: origins, credentials: true }))
+app.use("/api", (req, res, next) => {
+    res.set("Cache-Control", "private, no-store")
+    next()
+})
 
 app.use(express.json())
 app.use(cookieParser())

@@ -34,3 +34,6 @@ Thumbs.db
 !.vscode/extensions.json
 *.swp
 *.swo
+
+# Local Vercel project links and generated output
+.vercel/

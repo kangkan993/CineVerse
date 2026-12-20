@@ -37,6 +37,7 @@ function prepareMovie(row) {
         movie.keywords.length && "Keywords: " + movie.keywords.join(", "),
         movie.themes.length && "Themes: " + movie.themes.join(", ")
     ].filter(Boolean).join("\n");
+    // Hash only the text sent for embedding. A poster change should leave this fingerprint unchanged.
     movie.textHash = createHash("sha256").update(movie.embeddingText).digest("hex");
     return movie;
 }

@@ -1,6 +1,9 @@
 const { createClient } = require('redis')
 
-const redisClient = createClient({
+const redisClient = createClient(process.env.REDIS_URL ? {
+    url: process.env.REDIS_URL,
+    socket: { connectTimeout: 5000, reconnectStrategy: false }
+} : {
     username: 'default',
     password: process.env.REDIS_PASSWORD,
     socket: {
@@ -9,5 +12,6 @@ const redisClient = createClient({
     }
 });
 
+redisClient.on("error", () => console.error("Redis connection error"))
 module.exports = redisClient
 

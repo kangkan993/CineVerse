@@ -47,6 +47,7 @@ function MovieDetails() {
   const card = findMovie(id);
   const movieId = card?.movieId || (/^cv\d+$/.test(id) ? id : null);
   const [details, setDetails] = useState(null);
+  // React can reuse this page when the URL changes. Ignore details belonging to the previous movie.
   const current = movieId && details?.movieId === movieId ? details : null;
   const movie = mergeDetails(card, current);
 
@@ -96,6 +97,7 @@ function MovieDetails() {
       </div>
     );
   }
+  // Resolve artwork after merging API data so a remote URL cannot override a bundled poster.
   const poster = posterFor(movie);
   return (
     <div className="movie-details-page">
