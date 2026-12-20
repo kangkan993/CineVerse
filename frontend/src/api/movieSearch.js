@@ -9,16 +9,19 @@ export async function searchMovies(api, query, genre, signal) {
   if (!Array.isArray(data?.movies)) throw new Error("Invalid search response");
 
   // Preserve Atlas order. IDs in the original frontend lists differ by page.
-  return data.movies.slice(0, 6).map(movie => {
-    const card = findMovie(movieKey(movie));
-    return {
-      ...movie,
-      id: movie.movieId,
-      poster: card?.poster ?? movie.poster,
-      rating: card?.rating ?? movie.rating,
-      genre: movie.genres?.[0] ?? card?.genre,
-    };
-  });
+  return data.movies.slice(0, 6).map(toMovieCard);
+}
+
+export function toMovieCard(movie) {
+  const card = findMovie(movieKey(movie));
+  return {
+    ...movie,
+    id: movie.movieId,
+    poster: movie.poster ?? card?.poster,
+    rating: movie.rating ?? card?.rating,
+    genre: movie.genres?.[0] ?? card?.genre,
+    otherGenres: movie.genres?.slice(1) ?? card?.otherGenres,
+  };
 }
 
 export function searchError(error) {

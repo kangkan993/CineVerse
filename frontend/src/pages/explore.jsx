@@ -5,8 +5,9 @@ import { useEffect, useRef, useState } from "react";
 import { Search, SlidersHorizontal, Film } from "lucide-react";
 
 import API from "../api/axios";
-import { searchMovies, searchError } from "../api/movieSearch";
-import { exploreMovies as movies } from "../data/movies";
+import { searchMovies, searchError, toMovieCard } from "../api/movieSearch";
+import { exploreMovies } from "../data/movies";
+import { posterFor } from "../data/posterFor";
 
 function Explore() {
   const history = useOutletContext();
@@ -19,6 +20,19 @@ function Explore() {
 
   const [result, setResult] = useState(saved?.result ?? null);
   const activeRequest = useRef(null);
+  const [movies, setMovies] = useState(exploreMovies);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    API.get("/movies", { signal: controller.signal, timeout: 12000 })
+      .then(({ data }) => {
+        if (!controller.signal.aborted && data.movies?.length) setMovies(data.movies.map(toMovieCard));
+      })
+      .catch(() => {
+        // The original local Explore cards remain available during an outage.
+      });
+    return () => controller.abort();
+  }, []);
 
   useEffect(() => () => activeRequest.current?.abort(), []);
 
@@ -59,7 +73,7 @@ function Explore() {
     .filter(movie => movie.title.toLowerCase().includes(search.trim().toLowerCase()))
     .filter(movie => genre === "All Genres" || movie.genre === genre || movie.otherGenres?.includes(genre)))
     .sort((a, b) => {
-      if (sortBy === "rating") return b.rating - a.rating;
+      if (sortBy === "rating") return (b.rating ?? -1) - (a.rating ?? -1);
       if (sortBy === "newest") return b.year - a.year;
       if (sortBy === "oldest") return a.year - b.year;
       if (sortBy === "title") return a.title.localeCompare(b.title);
@@ -105,14 +119,10 @@ function Explore() {
               if (search.trim()) submitSearch(next);
             }}>
               <option>All Genres</option>
-              <option>Action</option>
-              <option>Sci-Fi</option>
-              <option>Drama</option>
-              <option>Adventure</option>
-              <option>Romance</option>
-              <option>Horror</option>
-              <option>Comedy</option>
-              <option>Thriller</option>
+              {Array.from(new Set(movies.flatMap(movie =>
+                [movie.genre, ...(movie.otherGenres ?? [])]).filter(Boolean))).sort().map(item =>
+                <option key={item}>{item}</option>
+              )}
             </select>
           </div>
 
@@ -140,7 +150,7 @@ function Explore() {
                 <MovieLink movie={movie} />
                 <div className="explore-poster">
                   <FavoriteButton movie={movie} />
-                  <img src={movie.poster} alt={movie.title} />
+                  <img loading="lazy" src={posterFor(movie)} alt={movie.title} />
 
                   <div className="explore-poster-rating">
                     ★ {movie.rating ?? "—"}

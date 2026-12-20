@@ -31,6 +31,19 @@ function createRouter(auth = userMiddleware, allow = allowSearch, search = seman
             res.status(503).json({ message: "Movie search is temporarily unavailable. Please try again later." });
         }
     });
+    router.get("/", auth, async (req, res) => {
+        try {
+            const movies = await Movie.find({})
+                .select("movieId title year genres poster rating -_id")
+                .sort({ movieId: 1 })
+                .lean();
+            res.json({ movies });
+        } catch (error) {
+            console.error("Movie catalog unavailable", error.name);
+            res.status(503).json({ message: "Movie catalog is temporarily unavailable." });
+        }
+    });
+
     router.get("/:id", auth, async (req, res) => {
         const { id } = req.params;
         if (!/^[a-zA-Z0-9_-]{1,64}$/.test(id)) {
@@ -38,7 +51,7 @@ function createRouter(auth = userMiddleware, allow = allowSearch, search = seman
         }
         try {
             const movie = await Movie.findOne({ movieId: id })
-                .select("movieId title year description overview genres language cast director runtime releaseDate -_id")
+                .select("movieId title year description overview genres language cast director runtime releaseDate poster rating ratingSource sourceUrl -_id")
                 .lean();
             if (!movie) return res.status(404).json({ message: "Movie not found." });
             res.json({ movie });

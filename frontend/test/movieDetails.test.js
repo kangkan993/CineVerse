@@ -10,5 +10,5 @@ test("detail URLs and legacy links resolve the same 12 database IDs", () => {
     assert.equal(findMovie(String(movie.id)).movieId, id);
   }
   assert.equal(findMovie(movieKey(recommendedMovies[0])).movieId, "cv002");
-  assert.equal(findMovie(movieKey(exploreMovies[12])).movieId, undefined);
+  assert.equal(findMovie(movieKey(exploreMovies[12])).movieId, "cv013");
 });

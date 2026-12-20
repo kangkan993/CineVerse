@@ -3,7 +3,10 @@ const { buildFilter, searchMovies } = require("./vectorSearch");
 const { index } = require("../config/movieVectorIndex");
 const geminiConfig = require("../config/gemini");
 
-const languages = { korean: "ko", english: "en", hindi: "hi", japanese: "ja", french: "fr", spanish: "es" };
+const languages = {
+    korean: "ko", english: "en", hindi: "hi", japanese: "ja", french: "fr", spanish: "es",
+    assamese: "as", bengali: "bn", tamil: "ta", telugu: "te", kannada: "kn", malayalam: "ml"
+};
 
 function parseSearch(body) {
     if (!body || typeof body.query !== "string" || Object.keys(body).some(k => !["query", "filters"].includes(k))) {
@@ -16,7 +19,7 @@ function parseSearch(body) {
     const { filters = {} } = body;
     buildFilter(filters);
     const parsed = { ...filters };
-    const language = query.toLowerCase().match(/\b(korean|english|hindi|japanese|french|spanish)(?:-language)?\s+(?:movies?|films?|thrillers?|dramas?|comedies|romances?|horror|action|sci-fi)\b/);
+    const language = query.toLowerCase().match(/\b(korean|english|hindi|japanese|french|spanish|assamese|bengali|tamil|telugu|kannada|malayalam)(?:-language)?\s+(?:movies?|films?|thrillers?|dramas?|comedies|romances?|horror|action|sci-fi)\b/);
     if (language) parsed.language ??= languages[language[1]];
     const year = query.match(/\b(?:released\s+)?(after|before|since|released in)\s+((?:19|20)\d{2})\b/i);
     if (year) {

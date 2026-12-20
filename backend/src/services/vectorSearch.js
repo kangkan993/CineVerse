@@ -15,7 +15,7 @@ function buildPipeline({ queryVector, filters = {}, limit = 6, numCandidates = l
     return [
         { $vectorSearch: { index: index.name, path: field.path, queryVector, limit, numCandidates, filter } },
         { $project: { _id: 0, movieId: 1, title: 1, description: 1, genres: 1, language: 1,
-            year: 1, keywords: 1, themes: 1, score: { $meta: "vectorSearchScore" } } }
+            year: 1, poster: 1, rating: 1, sourceUrl: 1, keywords: 1, themes: 1, score: { $meta: "vectorSearchScore" } } }
     ];
 }
 

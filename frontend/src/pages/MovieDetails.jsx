@@ -13,15 +13,19 @@ import {
 } from "lucide-react";
 import { useLocalValue } from "../context/useLocalValue";
 import { useFavorites } from "../context/useFavorites";
+import Loading from "../components/Loading";
+import { toMovieCard } from "../api/movieSearch";
 import API from "../api/axios";
 import { findMovie, movieKey } from "../data/movies";
 
+const languages = new Intl.DisplayNames(["en"], { type: "language" });
 const releaseFormatter = new Intl.DateTimeFormat("en-US", {
   dateStyle: "long", timeZone: "UTC",
 });
 
 function mergeDetails(card, details) {
   if (!details?.description) return card;
+  card = { ...card, ...toMovieCard(details) };
   const minutes = details.runtime;
   return {
     ...card,
@@ -31,7 +35,7 @@ function mergeDetails(card, details) {
     director: details.director || card.director,
     runtime: minutes ? `${Math.floor(minutes / 60)}h ${minutes % 60}m` : card.runtime,
     releaseDate: details.releaseDate ? releaseFormatter.format(new Date(details.releaseDate)) : card.releaseDate,
-    language: details.language === "en" ? "English" : details.language || card.language,
+    language: details.language ? languages.of(details.language) : card.language,
     status: card.status || (details.releaseDate && Date.parse(details.releaseDate) <= Date.now() ? "Released" : ""),
   };
 }
@@ -40,7 +44,7 @@ function MovieDetails() {
   const { id } = useParams();
   const navigate = useNavigate();
   const card = findMovie(id);
-  const movieId = card?.movieId;
+  const movieId = card?.movieId || (/^cv\d+$/.test(id) ? id : null);
   const [details, setDetails] = useState(null);
   const current = movieId && details?.movieId === movieId ? details : null;
   const movie = mergeDetails(card, current);
@@ -75,6 +79,7 @@ function MovieDetails() {
 
   useEffect(() => { window.scrollTo(0, 0); }, [id]);
 
+  if (!movie && movieId && !current) return <Loading />;
   if (!movie) {
     return (
       <div className="movie-details-page">
@@ -146,11 +151,11 @@ function MovieDetails() {
               <div className="movie-details-rating">
                 <Star size={22} fill="#e6b91e" color="#e6b91e" />
 
-                <strong>{movie.rating}</strong>
+                <strong>{movie.rating ?? "—"}</strong>
                 <span>/ 10</span>
 
                 <div className="rating-label">
-                  CineVerse Rating
+                  {movie.ratingSource || (movie.rating ? "CineVerse Rating" : "Not rated")}
                 </div>
               </div>
 
@@ -204,6 +209,11 @@ function MovieDetails() {
         {movie.overview && <section className="movie-overview-section">
           <h2>Overview</h2>
           <p>{movie.overview}</p>
+          {movie.sourceUrl && (
+            <small>Plot adapted from <a href={movie.sourceUrl} target="_blank" rel="noreferrer">Wikipedia contributors</a>
+              {" · "}<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>
+            </small>
+          )}
         </section>}
 
         {movie.cast && <div className="movie-details-lower">

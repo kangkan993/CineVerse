@@ -46,6 +46,7 @@ export const recommendedMovies = [
 export const sciFiMovies = [
   {
     id: 7,
+    movieId: "cv019",
     title: 'Arrival',
     year: 2016,
     rating: 7.9,
@@ -53,6 +54,7 @@ export const sciFiMovies = [
   },
   {
     id: 8,
+    movieId: "cv020",
     title: 'The Martian',
     year: 2015,
     rating: 8.0,
@@ -60,6 +62,7 @@ export const sciFiMovies = [
   },
   {
     id: 9,
+    movieId: "cv021",
     title: 'Gravity',
     year: 2013,
     rating: 7.7,
@@ -67,6 +70,7 @@ export const sciFiMovies = [
   },
   {
     id: 10,
+    movieId: "cv022",
     title: 'Ready Player One',
     year: 2018,
     rating: 7.6,
@@ -74,6 +78,7 @@ export const sciFiMovies = [
   },
   {
     id: 11,
+    movieId: "cv023",
     title: 'Tenet',
     year: 2020,
     rating: 7.4,
@@ -194,6 +199,7 @@ export const exploreMovies = [
   },
   {
     id: 13,
+    movieId: "cv013",
     title: "The Shawshank Redemption",
     year: 1994,
     rating: 9.3,
@@ -202,6 +208,7 @@ export const exploreMovies = [
   },
   {
     id: 14,
+    movieId: "cv014",
     title: "Spider-Man: No Way Home",
     year: 2021,
     rating: 8.2,
@@ -210,6 +217,7 @@ export const exploreMovies = [
   },
   {
     id: 15,
+    movieId: "cv015",
     title: "The Lion King",
     year: 1994,
     rating: 8.5,
@@ -218,6 +226,7 @@ export const exploreMovies = [
   },
   {
     id: 16,
+    movieId: "cv016",
     title: "La La Land",
     year: 2016,
     rating: 8.0,
@@ -259,6 +268,7 @@ export const recommendationMovies = [
   },
   {
     id: 4,
+    movieId: "cv020",
     title: "The Martian",
     year: 2015,
     rating: 8.0,
@@ -269,6 +279,7 @@ export const recommendationMovies = [
   },
   {
     id: 5,
+    movieId: "cv017",
     title: "Fight Club",
     year: 1999,
     rating: 8.8,
@@ -279,6 +290,7 @@ export const recommendationMovies = [
   },
   {
     id: 6,
+    movieId: "cv019",
     title: "Arrival",
     year: 2016,
     rating: 7.9,
@@ -299,6 +311,7 @@ export const recommendationMovies = [
   },
   {
     id: 8,
+    movieId: "cv018",
     title: "Dune",
     year: 2021,
     rating: 8.0,

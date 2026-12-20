@@ -49,3 +49,15 @@ test("local MongoDB enforces uniqueness and updates existing metadata",
         assert.equal((await Movie.findById(original._id)).year, first.year);
         await assert.rejects(Movie.create(first), { code: 11000 });
     });
+
+test("catalog entries have distinct IDs, poster links and complete credits", async () => {
+    const movies = await loadMovies();
+    assert.equal(new Set(movies.map(m => m.title + ":" + m.year)).size, movies.length);
+    for (const movie of movies) {
+        assert.ok(movie.director && movie.runtime && movie.releaseDate && movie.overview, movie.movieId);
+        assert.equal(new Set(movie.cast).size, 3);
+        assert.match(movie.poster, /^https:\/\//);
+        assert.equal(movie.releaseDate.slice(0, 4), String(movie.year));
+        assert.notEqual(movie.description, movie.overview);
+    }
+});

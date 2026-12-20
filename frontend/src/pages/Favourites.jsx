@@ -43,7 +43,7 @@ function Favourites() {
 
                   <div className="favourite-meta">
                     <span>{movie.year}</span>
-                    <span className="favourite-rating">★ {movie.rating}</span>
+                    <span className="favourite-rating">★ {movie.rating ?? "—"}</span>
                   </div>
                 </div>
               </div>
