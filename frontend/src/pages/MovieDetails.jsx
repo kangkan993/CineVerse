@@ -26,6 +26,7 @@ function mergeDetails(card, details) {
   return {
     ...card,
     description: details.description,
+    overview: details.overview || card.overview,
     cast: details.cast?.length ? details.cast : card.cast,
     director: details.director || card.director,
     runtime: minutes ? `${Math.floor(minutes / 60)}h ${minutes % 60}m` : card.runtime,

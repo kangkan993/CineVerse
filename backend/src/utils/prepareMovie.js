@@ -20,6 +20,7 @@ function prepareMovie(row) {
         language: row.language
     };
     // Display metadata stays outside the text used for embeddings.
+    if (row.overview) movie.overview = clean(row.overview);
     if (row.cast) movie.cast = tags(row.cast.split("|"));
     if (row.director) movie.director = clean(row.director);
     if (row.runtime) movie.runtime = Number(row.runtime);

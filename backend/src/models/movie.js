@@ -11,6 +11,7 @@ const movieSchema = new Schema({
     keywords: [requiredText],
     themes: [requiredText],
     description: requiredText,
+    overview: { type: String, trim: true },
     cast: { type: [requiredText], default: undefined },
     director: { type: String, trim: true },
     runtime: { type: Number, min: 1, validate: Number.isInteger },
