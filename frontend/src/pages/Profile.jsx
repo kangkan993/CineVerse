@@ -1,591 +1,273 @@
-import { Link } from "react-router-dom";
+import { useState } from "react";
+import {
+  UserRound,
+  Mail,
+  Heart,
+  Bookmark,
+  Film,
+  Pencil,
+  Save,
+  X,
+  LogOut,
+  Camera,
+  ShieldCheck,
+} from "lucide-react";
+import { useLocalValue } from "../context/useLocalValue";
+import { useFavorites } from "../context/useFavorites";
 import { useAuth } from "../context/AuthContext";
-import "../styles/Profile.css";
+
+const availableGenres = [
+  "Action",
+  "Sci-Fi",
+  "Drama",
+  "Thriller",
+  "Comedy",
+  "Romance",
+  "Horror",
+  "Adventure",
+  "Animation",
+  "Mystery",
+];
 
 function Profile() {
+  const [editing, setEditing] = useState(false);
 
-    const { user } = useAuth();
+  const { user, logout } = useAuth();
+  const { favourites } = useFavorites();
+  const [watchlist] = useLocalValue("watchlist", []);
+  const [profile, setProfile] = useLocalValue("profile", {
+    name: user.fullName || user.emailId.split("@")[0],
+    bio: "A movie lover discovering new stories.",
+    genres: [],
+  });
+  const [formData, setFormData] = useState(profile);
+  const favouriteCount = favourites.length;
+  const watchlistCount = watchlist.length;
 
-    /*
-     * Temporary profile data.
-     *
-     * Later this will come from:
-     *
-     * GET /api/user/profile
-     *
-     * We won't need to redesign the component.
-     */
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
+  };
 
-    const profile = {
-        fullName: user?.fullName || "Kangkan Sonowal",
-        userName: user?.userName || "kangkan56",
-        emailId: user?.emailId || "kangkan@example.com",
-        phoneNo: user?.phoneNo || "+91 XXXXX XXXXX",
-        role: user?.role || "user"
-    };
+  const toggleGenre = (genre) => {
+    setFormData((prev) => ({
+      ...prev,
+      genres: prev.genres.includes(genre)
+        ? prev.genres.filter((item) => item !== genre)
+        : [...prev.genres, genre],
+    }));
+  };
 
-    return (
-        <main className="profile-page">
+  const saveProfile = () => {
+    setProfile(formData);
 
-            {/* =========================
-                PAGE HEADER
-            ========================= */}
+    setEditing(false);
+  };
 
-            <div className="profile-page-header">
+  const cancelEdit = () => {
+    setFormData(profile);
+    setEditing(false);
+  };
+
+  return (
+    <div className="profile-page">
+
+      <main className="profile-container">
+        <div className="profile-heading">
+          <div>
+            <span className="profile-eyebrow">YOUR ACCOUNT</span>
+            <h1>
+              My <span>Profile</span>
+            </h1>
+            <p>Manage your account and movie preferences.</p>
+          </div>
+
+          {!editing ? (
+            <button className="profile-edit-btn" onClick={() => setEditing(true)}>
+              <Pencil size={17} /> Edit Profile
+            </button>
+          ) : (
+            <div className="profile-edit-actions">
+              <button className="profile-cancel-btn" onClick={cancelEdit}>
+                <X size={17} />
+                Cancel
+              </button>
+
+              <button className="profile-save-btn" onClick={saveProfile}>
+                <Save size={17} />Save Changes
+              </button>
+            </div>
+          )}
+        </div>
+
+        <div className="profile-layout">
+          {/* left profile card */}
+
+          <section className="profile-sidebar">
+            <div className="profile-cover">
+              <div className="profile-avatar">
+                <UserRound size={48} />
+                <button className="avatar-edit-icon" disabled title="Avatar editing coming soon">
+                  <Camera size={15} />
+                </button>
+              </div>
+            </div>
+
+            <div className="profile-user-details">
+              <h2>{profile.name}</h2>
+
+              <div className="profile-membership">
+                <ShieldCheck size={15} />
+                CineVerse Member
+              </div>
+
+              <p className="profile-user-bio">{profile.bio}</p>
+
+              <div className="profile-user-email">
+                <Mail size={16} />
+                {user.emailId}
+              </div>
+
+            </div>
+
+            <div className="profile-stats">
+              <div className="profile-stat">
+                <Heart size={20} />
+                <h3>{favouriteCount}</h3>
+                <span>Favourites</span>
+              </div>
+
+              <div className="profile-stat-divider" />
+
+              <div className="profile-stat">
+                <Bookmark size={20} />
+                <h3>{watchlistCount}</h3>
+                <span>Watchlist</span>
+              </div>
+            </div>
+
+            <button
+              className="profile-logout-btn"
+              onClick={logout}
+            >
+              <LogOut size={17} />
+              Log Out
+            </button>
+          </section>
+
+          {/* right content */}
+
+          <section className="profile-content">
+            <div className="profile-section">
+              <div className="profile-section-heading">
+                <div className="profile-section-icon">
+                  <UserRound size={20} />
+                </div>
 
                 <div>
-                    <span className="profile-eyebrow">
-                        ACCOUNT
-                    </span>
+                  <h3>Personal Information</h3>
+                  <p>Your basic account details</p>
+                </div>
+              </div>
 
-                    <h1>
-                        Profile
-                    </h1>
-
-                    <p>
-                        Manage your account and personal information.
-                    </p>
+              <div className="profile-form-grid">
+                <div className="profile-input-group">
+                  <label>Full Name</label>
+                  <input
+                    type="text"
+                    name="name"
+                    value={formData.name}
+                    onChange={handleChange}
+                    disabled={!editing}
+                  />
                 </div>
 
-                <Link
-                    to="/"
-                    className="profile-back-link"
-                >
-                    ← Back to Home
-                </Link>
+                <div className="profile-input-group">
+                  <label>Email Address</label>
+                  <input
+                    type="email"
+                    name="email"
+                    value={user.emailId}
+                    readOnly
+                  />
+                </div>
 
+                <div className="profile-input-group profile-bio-group">
+                  <label>About Me</label>
+                  <textarea
+                    name="bio"
+                    rows="3"
+                    value={formData.bio}
+                    onChange={handleChange}
+                    disabled={!editing}
+                  />
+                </div>
+              </div>
             </div>
 
-
-            {/* =========================
-                PROFILE HERO
-            ========================= */}
-
-            <section className="profile-hero">
-
-                <div className="profile-identity">
-
-                    <div className="profile-avatar">
-                        {profile.fullName.charAt(0).toUpperCase()}
-                    </div>
-
-                    <div className="profile-identity-info">
-
-                        <div className="profile-name-row">
-
-                            <h2>
-                                {profile.fullName}
-                            </h2>
-
-                            <span className="profile-status">
-                                <span></span>
-                                Active
-                            </span>
-
-                        </div>
-
-                        <p className="profile-username">
-                            @{profile.userName}
-                        </p>
-
-                        <span className="profile-role">
-                            {profile.role}
-                        </span>
-
-                    </div>
-
+            <div className="profile-section">
+              <div className="profile-section-heading">
+                <div className="profile-section-icon">
+                  <Film size={20} />
                 </div>
 
-
-                <div className="profile-hero-description">
-
-                    <p>
-                        Welcome back. Here's an overview of
-                        your account information and activity.
-                    </p>
-
+                <div>
+                  <h3>Movie Preferences</h3>
+                  <p>Select the genres you enjoy most</p>
                 </div>
-
-
-                <div className="profile-contact-grid">
-
-                    <div className="profile-contact-item">
-
-                        <span className="profile-contact-icon">
-                            ✉
-                        </span>
-
-                        <div>
-                            <span className="profile-contact-label">
-                                Email
-                            </span>
-
-                            <strong>
-                                {profile.emailId}
-                            </strong>
-                        </div>
-
-                    </div>
-
-
-                    <div className="profile-contact-item">
-
-                        <span className="profile-contact-icon">
-                            ☎
-                        </span>
-
-                        <div>
-                            <span className="profile-contact-label">
-                                Phone
-                            </span>
-
-                            <strong>
-                                {profile.phoneNo}
-                            </strong>
-                        </div>
-
-                    </div>
-
-
-                    <div className="profile-contact-item">
-
-                        <span className="profile-contact-icon">
-                            ◉
-                        </span>
-
-                        <div>
-                            <span className="profile-contact-label">
-                                Account Type
-                            </span>
-
-                            <strong>
-                                {profile.role}
-                            </strong>
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </section>
-
-
-            {/* =========================
-                MAIN GRID
-            ========================= */}
-
-            <div className="profile-content-grid">
-
-
-                {/* ACCOUNT INFORMATION */}
-
-                <section className="profile-card">
-
-                    <div className="profile-card-header">
-
-                        <div>
-                            <span className="profile-card-icon">
-                                ◉
-                            </span>
-
-                            <div>
-                                <h3>
-                                    Account Information
-                                </h3>
-
-                                <p>
-                                    Your personal account details
-                                </p>
-                            </div>
-                        </div>
-
-                        <button className="profile-edit-button">
-                            Edit
-                        </button>
-
-                    </div>
-
-
-                    <div className="profile-info-list">
-
-                        <div className="profile-info-row">
-
-                            <span>
-                                Full Name
-                            </span>
-
-                            <strong>
-                                {profile.fullName}
-                            </strong>
-
-                        </div>
-
-
-                        <div className="profile-info-row">
-
-                            <span>
-                                Username
-                            </span>
-
-                            <strong>
-                                {profile.userName}
-                            </strong>
-
-                        </div>
-
-
-                        <div className="profile-info-row">
-
-                            <span>
-                                Email Address
-                            </span>
-
-                            <strong>
-                                {profile.emailId}
-                            </strong>
-
-                        </div>
-
-
-                        <div className="profile-info-row">
-
-                            <span>
-                                Phone Number
-                            </span>
-
-                            <strong>
-                                {profile.phoneNo}
-                            </strong>
-
-                        </div>
-
-
-                        <div className="profile-info-row">
-
-                            <span>
-                                Role
-                            </span>
-
-                            <span className="profile-role-badge">
-                                {profile.role}
-                            </span>
-
-                        </div>
-
-
-                        <div className="profile-info-row">
-
-                            <span>
-                                Account Status
-                            </span>
-
-                            <span className="profile-active">
-                                <span></span>
-                                Active
-                            </span>
-
-                        </div>
-
-                    </div>
-
-                </section>
-
-
-                {/* QUICK ACTIONS */}
-
-                <section className="profile-card">
-
-                    <div className="profile-card-header">
-
-                        <div>
-                            <span className="profile-card-icon">
-                                ⚡
-                            </span>
-
-                            <div>
-                                <h3>
-                                    Quick Actions
-                                </h3>
-
-                                <p>
-                                    Manage your account
-                                </p>
-                            </div>
-                        </div>
-
-                    </div>
-
-
-                    <div className="profile-actions">
-
-                        <button className="profile-action">
-                            <span className="profile-action-icon">
-                                ✎
-                            </span>
-
-                            <span>
-                                <strong>
-                                    Edit Profile
-                                </strong>
-
-                                <small>
-                                    Update your personal information
-                                </small>
-                            </span>
-
-                            <b>
-                                →
-                            </b>
-                        </button>
-
-
-                        <button className="profile-action">
-                            <span className="profile-action-icon">
-                                🔒
-                            </span>
-
-                            <span>
-                                <strong>
-                                    Change Password
-                                </strong>
-
-                                <small>
-                                    Update your password
-                                </small>
-                            </span>
-
-                            <b>
-                                →
-                            </b>
-                        </button>
-
-
-                        <button className="profile-action">
-                            <span className="profile-action-icon">
-                                ⚙
-                            </span>
-
-                            <span>
-                                <strong>
-                                    Account Settings
-                                </strong>
-
-                                <small>
-                                    Manage your preferences
-                                </small>
-                            </span>
-
-                            <b>
-                                →
-                            </b>
-                        </button>
-
-                    </div>
-
-                </section>
-
-
-                {/* ACTIVITY */}
-
-                <section className="profile-card profile-activity-card">
-
-                    <div className="profile-card-header">
-
-                        <div>
-                            <span className="profile-card-icon">
-                                ↗
-                            </span>
-
-                            <div>
-                                <h3>
-                                    Activity Summary
-                                </h3>
-
-                                <p>
-                                    Your recent account activity
-                                </p>
-                            </div>
-                        </div>
-
-                    </div>
-
-
-                    <div className="profile-stat-grid">
-
-                        <div className="profile-stat">
-                            <span>
-                                Login Sessions
-                            </span>
-
-                            <strong>
-                                12
-                            </strong>
-
-                            <small>
-                                ↑ 20% this week
-                            </small>
-                        </div>
-
-
-                        <div className="profile-stat">
-                            <span>
-                                Secure Sessions
-                            </span>
-
-                            <strong>
-                                8
-                            </strong>
-
-                            <small>
-                                ↑ 14% this week
-                            </small>
-                        </div>
-
-
-                        <div className="profile-stat">
-                            <span>
-                                Active Time
-                            </span>
-
-                            <strong>
-                                2h 45m
-                            </strong>
-
-                            <small>
-                                ↑ 8% this week
-                            </small>
-                        </div>
-
-                    </div>
-
-
-                    <div className="profile-chart">
-
-                        <div className="profile-chart-bars">
-
-                            <span style={{ height: "35%" }}></span>
-                            <span style={{ height: "55%" }}></span>
-                            <span style={{ height: "42%" }}></span>
-                            <span style={{ height: "68%" }}></span>
-                            <span style={{ height: "82%" }}></span>
-                            <span style={{ height: "60%" }}></span>
-                            <span style={{ height: "75%" }}></span>
-
-                        </div>
-
-                        <div className="profile-chart-labels">
-                            <span>Mon</span>
-                            <span>Tue</span>
-                            <span>Wed</span>
-                            <span>Thu</span>
-                            <span>Fri</span>
-                            <span>Sat</span>
-                            <span>Sun</span>
-                        </div>
-
-                    </div>
-
-                </section>
-
-
-                {/* SECURITY */}
-
-                <section className="profile-card">
-
-                    <div className="profile-card-header">
-
-                        <div>
-                            <span className="profile-card-icon">
-                                ✓
-                            </span>
-
-                            <div>
-                                <h3>
-                                    Security Overview
-                                </h3>
-
-                                <p>
-                                    Keep your account protected
-                                </p>
-                            </div>
-                        </div>
-
-                    </div>
-
-
-                    <div className="profile-security">
-
-                        <div className="security-message">
-
-                            <span>
-                                ✓
-                            </span>
-
-                            <div>
-                                <strong>
-                                    Your account is secure
-                                </strong>
-
-                                <p>
-                                    No security issues detected.
-                                </p>
-                            </div>
-
-                        </div>
-
-
-                        <div className="security-item">
-
-                            <span>✓</span>
-
-                            <p>
-                                Password protection
-                            </p>
-
-                            <strong>
-                                Active
-                            </strong>
-
-                        </div>
-
-
-                        <div className="security-item">
-
-                            <span>✓</span>
-
-                            <p>
-                                Authentication
-                            </p>
-
-                            <strong>
-                                Enabled
-                            </strong>
-
-                        </div>
-
-
-                        <div className="security-item">
-
-                            <span>✓</span>
-
-                            <p>
-                                Session protection
-                            </p>
-
-                            <strong>
-                                Active
-                            </strong>
-
-                        </div>
-
-                    </div>
-
-                </section>
-
+              </div>
+
+              <div className="profile-genre-list">
+                {availableGenres.map((genre) => (
+                  <button
+                    key={genre}
+                    className={`profile-genre-chip ${
+                      formData.genres.includes(genre) ? "selected" : ""
+                    }`}
+                    onClick={() => editing && toggleGenre(genre)}
+                    disabled={!editing}
+                  >
+                    {genre}
+                  </button>
+                ))}
+              </div>
+
+              {!editing && (
+                <p className="profile-preference-note">
+                  Edit your profile to change your preferred genres.
+                </p>
+              )}
             </div>
 
-        </main>
-    );
+            <div className="profile-section profile-recommendation-section">
+              <div className="profile-section-heading">
+                <div className="profile-section-icon">
+                  <Heart size={20} />
+                </div>
+
+                <div>
+                  <h3>Your Movie Taste</h3>
+                  <p>Your preferred genres are saved in this browser.</p>
+                </div>
+              </div>
+
+              <div className="profile-taste-display">
+                {profile.genres.length > 0 ? (
+                  profile.genres.map((genre) => (
+                    <span key={genre}>{genre}</span>
+                  ))
+                ) : (
+                  <p>No preferred genres selected yet.</p>
+                )}
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  );
 }
 
 export default Profile;

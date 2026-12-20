@@ -26,15 +26,35 @@ body {
 .cine-logo {
   font-size: 28px;
   font-weight: 800;
-  color: #fff;
 
-  background:linear-gradient( 90deg,#f6f4f4,#94f5fa,#1d6287,#000000,#0109f8, #fbfafa);
-    background-size:300% 100%;
-    background-clip:text;
-    -webkit-background-clip: text;
-    color:transparent;
-    -webkit-text-fill-color: transparent;
-    animation: gradientFlow 4s linear infinite;
+  background: linear-gradient(
+    90deg,
+    #650008,
+    #e50914,
+    #ff4545,
+    #eeeeee,
+    #ff4545,
+    #e50914,
+    #650008
+  );
+
+  background-size: 300% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+
+  animation: gradientFlow 4s ease-in-out infinite alternate;
+}
+
+@keyframes gradientFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  100% {
+    background-position: 100% 50%;
+  }
 }
 
 .cine-logo span {
@@ -49,7 +69,6 @@ body {
   color: #aaa;
   transition: 0.3s;
 }
-
 .nav-link:hover,
 .nav-link.active {
   color: #fff;
@@ -57,24 +76,12 @@ body {
 
 .nav-icon {
   background: #141414;
-  color: #fff;
+  color: #f70000;
   border: none;
   font-size: 24px;
   border-radius: 12px;
   padding: 8px 12px;
   box-shadow: 5px 5px 10px #050505, -3px -3px 8px #1b1b1b;
-}
-
-.profile-avatar {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: #141414;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-weight: bold;
-  box-shadow: inset 3px 3px 6px #050505,inset -3px -3px 6px #1c1c1c;
 }
 
 /* Hero */
@@ -1159,7 +1166,12 @@ html:has(.movie-site) {
 }
 .movie-site h1, .movie-site h2 { color: inherit; letter-spacing: normal; }
 .movie-site a { text-decoration: none; }
-.cine-navbar .profile-avatar { color: white; font-size: 16px; }
+.cine-navbar .nav-icon { font-size: 18px; font-weight: bold; }
+.movie-card, .explore-movie-card, .favourite-card { position: relative; }
+.movie-detail-link { position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.movie-detail-link:focus-visible { outline: 3px solid white; outline-offset: -3px; }
+.remove-favourite { z-index: 3; }
+@media (prefers-reduced-motion: reduce) { .cine-logo { animation: none; } }
 .movie-site .navbar { position: relative; }
 .favorite-toggle {
   position: absolute;

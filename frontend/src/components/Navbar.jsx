@@ -1,72 +1,41 @@
-import { Link } from "react-router-dom";
-import { useAuth } from "../context/AuthContext";
-import "../styles/Navbar.css";
+import { useState } from 'react';
+import { useAuth } from '../context/AuthContext';
+import {NavLink as Link} from 'react-router-dom';
 
-function Navbar() {
+export default function Navbar() {
+  const { user } = useAuth();
+  const [open, setOpen] = useState(false);
+  return (
+    <nav className="navbar navbar-expand-lg cine-navbar" data-bs-theme="dark">
+      <div className="container-fluid px-lg-5">
 
-    const { user, logout } = useAuth();
+        <Link className="navbar-brand cine-logo" to="/">Cine<span>VERSE</span></Link>
 
-    return (
-        <nav className="navbar">
+        <button className="navbar-toggler bg-dark" type="button" aria-label="Toggle navigation" aria-expanded={open} onClick={() => setOpen(!open)}>
+          <span className="navbar-toggler-icon"></span>
+        </button>
 
-            <div className="navbar-container">
+        <div className={open ? "navbar-collapse" : "collapse navbar-collapse"} id="cineNav">
+          <ul className="navbar-nav mx-auto gap-lg-4">
+            <li className="nav-item">
+              <Link className="nav-link" to="/">Home</Link>
+            </li>
+            <li className="nav-item">
+              <Link className="nav-link" to="/recommendations">Recommendations</Link>
+            </li>
+            <li className="nav-item">
+              <Link className="nav-link" to="/explore">Explore</Link>
+            </li>
+            <li className="nav-item">
+              <Link className="nav-link" to="/favorites">Favorites</Link>
+            </li>
+          </ul>
 
-                <Link
-                    to="/"
-                    className="navbar-logo"
-                >
-                    CineVerse
-                </Link>
-
-                <div className="navbar-links">
-
-                    <Link
-                        to="/"
-                        className="navbar-link"
-                    >
-                        Home
-                    </Link>
-
-                    {user ? (
-                        <>
-                            <Link
-                                to="/profile"
-                                className="navbar-link"
-                            >
-                                Profile
-                            </Link>
-
-                            <button
-                                onClick={logout}
-                                className="navbar-logout"
-                            >
-                                Logout
-                            </button>
-                        </>
-                    ) : (
-                        <>
-                            <Link
-                                to="/login"
-                                className="navbar-link"
-                            >
-                                Login
-                            </Link>
-
-                            <Link
-                                to="/signup"
-                                className="navbar-signup"
-                            >
-                                Signup
-                            </Link>
-                        </>
-                    )}
-
-                </div>
-
-            </div>
-
-        </nav>
-    );
+          <div className="d-flex align-items-center gap-3">
+            <Link to="/profile" aria-label="Profile" className="nav-icon">{user.emailId[0].toUpperCase()}</Link>
+          </div>
+        </div>
+      </div>
+    </nav>
+  );
 }
-
-export default Navbar;

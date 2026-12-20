@@ -1,7 +1,7 @@
 import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route, Outlet } from "react-router-dom";
 import Loading from "./components/Loading";
-import Navbar from "./components/Navbar";
+import MovieDetails from "./pages/MovieDetails";
 import ProtectedRoute from "./components/ProtectedRoute";
 import Home from "./pages/Home";
 import Explore from "./pages/explore";
@@ -21,12 +21,13 @@ function App() {
         <Route path="/signup" element={<Signup />} />
         <Route element={<ProtectedRoute><Outlet /></ProtectedRoute>}>
           <Route element={<Suspense fallback={<Loading />}><MovieLayout /></Suspense>}>
+            <Route path="/profile" element={<Profile />} />
+            <Route path="/movie/:id" element={<MovieDetails />} />
             <Route index element={<Home />} />
             <Route path="/recommendations" element={<Recommendation />} />
             <Route path="/favorites" element={<Favourites />} />
             <Route path="/explore" element={<Explore />} />
           </Route>
-          <Route path="/profile" element={<><Navbar /><Profile /></>} />
         </Route>
       </Routes>
     </BrowserRouter>

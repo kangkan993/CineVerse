@@ -1,3 +1,4 @@
+import MovieLink from "../components/MovieLink";
 import { Link } from "react-router-dom";
 import { Heart, Trash2, Film } from "lucide-react";
 import { useFavorites } from "../context/useFavorites";
@@ -28,6 +29,7 @@ function Favourites() {
           <div className="favourites-grid">
             {favourites.map((movie) => (
               <div className="favourite-card" key={movie.id}>
+                <MovieLink movie={movie} />
                 <div className="favourite-poster">
                   <img src={movie.poster} alt={movie.title}/>
 

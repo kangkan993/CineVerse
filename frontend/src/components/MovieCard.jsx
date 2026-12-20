@@ -1,8 +1,10 @@
+import MovieLink from "./MovieLink";
 import { FavoriteButton } from './Favorites';
 
 export default function MovieCard({ movie }) {
   return (
     <article className="movie-card text-decoration-none" >
+      <MovieLink movie={movie} />
       <div className="poster-wrapper">
         <FavoriteButton movie={movie} />
         <img src={movie.poster} alt={movie.title} />
