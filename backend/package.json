@@ -4,7 +4,17 @@
     "catalog:check": "node src/scripts/checkCatalog.js",
     "test:catalog": "node --test test/catalog.test.js test/movie.test.js",
     "catalog:preview": "node src/scripts/importMovies.js --preview",
-    "catalog:import": "node src/scripts/importMovies.js --write"
+    "catalog:import": "node src/scripts/importMovies.js --write",
+    "embedding:check": "node src/scripts/testEmbedding.js",
+    "test:embedding": "node --test test/embedding.test.js",
+    "catalog:embed": "node src/scripts/ingestMovies.js",
+    "catalog:verify": "node src/scripts/ingestMovies.js --verify",
+    "test:ingestion": "node --test test/ingestion.test.js",
+    "vector:setup": "node src/scripts/movieVectorIndex.js --create",
+    "vector:verify": "node src/scripts/movieVectorIndex.js",
+    "test:vector": "node --test test/vector.test.js",
+    "search:check": "node src/scripts/checkSearch.js",
+    "test:search": "node --test test/search.test.js"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",

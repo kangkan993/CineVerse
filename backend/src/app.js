@@ -45,4 +45,6 @@ app.get("/test", (req, res) => {
 app.use('/api/user', authRouter)
 
 
+app.use("/api/movies", require("./routes/movies"))
+
 module.exports = app;
