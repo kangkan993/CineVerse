@@ -16,6 +16,7 @@ import { useFavorites } from "../context/useFavorites";
 import Loading from "../components/Loading";
 import { toMovieCard } from "../api/movieSearch";
 import API from "../api/axios";
+import { posterFor } from "../data/posterFor";
 import { findMovie, movieKey } from "../data/movies";
 
 const languages = new Intl.DisplayNames(["en"], { type: "language" });
@@ -95,12 +96,13 @@ function MovieDetails() {
       </div>
     );
   }
+  const poster = posterFor(movie);
   return (
     <div className="movie-details-page">
       <section
         className="movie-details-hero"
         style={{
-          backgroundImage: `linear-gradient(90deg, #080808 5%, rgba(8,8,8,.92) 35%, rgba(8,8,8,.55) 75%, #080808 100%), linear-gradient(0deg, #080808 0%, transparent 40%), url(${movie.backdrop || movie.poster})`,
+          backgroundImage: `linear-gradient(90deg, #080808 5%, rgba(8,8,8,.92) 35%, rgba(8,8,8,.55) 75%, #080808 100%), linear-gradient(0deg, #080808 0%, transparent 40%), url(${movie.backdrop || poster})`,
         }}
       >
         <div className="movie-details-content">
@@ -114,7 +116,7 @@ function MovieDetails() {
 
           <div className="movie-details-main">
             <div className="movie-details-poster">
-              <img src={movie.poster} alt={movie.title} />
+              <img key={poster} src={poster} alt={movie.title} />
             </div>
 
             <div className="movie-details-info">
