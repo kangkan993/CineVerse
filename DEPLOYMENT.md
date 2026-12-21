@@ -53,12 +53,11 @@ Use `npm run build` and output directory `dist`. Configure these Production vari
 
 | Name | Value |
 | --- | --- |
-| BACKEND_ORIGIN | Actual backend origin such as https://cineverse-api-example.vercel.app without /api or a trailing slash |
 | VITE_API_URL | /api |
 
 Deploy. Check that the assigned frontend origin exactly matches FRONTEND_ORIGIN
 on the backend. Redeploy the affected project after changing any variable.
-The frontend vercel.ts reads BACKEND_ORIGIN during deployment. The API rewrite
+The frontend uses the public backend domain in `frontend/vercel.json`. Update it and the routing test if the domain changes. The API rewrite
 must precede the React fallback so API replies are never replaced by index.html.
 Use a separate pair of origins and credentials for previews if needed.
 
@@ -114,6 +113,5 @@ The external API rewrite itself needs Vercel to run.
 
 - [Vercel Express deployment](https://vercel.com/docs/frameworks/backend/express)
 - [Vite deployment](https://vercel.com/docs/frameworks/frontend/vite)
-- [Programmatic configuration](https://vercel.com/docs/project-configuration/vercel-ts)
 - [External rewrites](https://vercel.com/docs/routing/rewrites)
 - [Outbound IPs](https://vercel.com/docs/networking/static-ips)
