@@ -1,5 +1,7 @@
 # CineVerse on Vercel
 
+**Deployed to production** · [Open CineVerse](https://cineverse-frontend-rho.vercel.app/) · [Backend health check](https://cineverse-backend-seven.vercel.app/test)
+
 Use two projects connected to the same Git repository. The browser requests
 `/api/...` on the frontend domain. Vercel forwards those requests to Express.
 The login cookie stays on the frontend host, so use the frontend URL when signing in.
@@ -29,7 +31,7 @@ Add these variables to the backend Production environment before deploying.
 
 | Name | Value |
 | --- | --- |
-| FRONTEND_ORIGIN | Exact frontend origin, e.g. https://cineverse-example.vercel.app without a trailing slash |
+| FRONTEND_ORIGIN | Exact frontend origin, e.g. https://cineverse-frontend-rho.vercel.app without a trailing slash |
 | DB_CONNECTION_STRING | Existing Atlas URI including the correct database name |
 | JWT_KEY | A long random production signing secret, separate from local development |
 | REDIS_URL | Redis provider connection URL including username, password, host and port. Prefer a TLS-enabled endpoint using rediss:// |
@@ -49,11 +51,8 @@ application authentication enabled. Avoid linking preview builds to production s
 ## 3. Import the frontend
 
 Import the same repository again with root directory `frontend` and Vite preset.
-Use `npm run build` and output directory `dist`. Configure these Production variables.
-
-| Name | Value |
-| --- | --- |
-| VITE_API_URL | /api |
+Use `npm run build` and output directory `dist`. The production frontend defaults to
+`/api` when `VITE_API_URL` is unset. Leave it unset for this deployment.
 
 Deploy. Check that the assigned frontend origin exactly matches FRONTEND_ORIGIN
 on the backend. Redeploy the affected project after changing any variable.
